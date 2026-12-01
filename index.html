@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mecha Collections — Luxury Fashion</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body class="bg-black-soft">
+
+  <!-- TOP BAR -->
+  <div class="bg-gold text-black text-center text-xs font-semibold tracking-widest py-2">
+    FREE DELIVERY IN NAIROBI OVER KSH 5,000 • NEW DROP EVERY FRIDAY
+  </div>
+
+  <!-- HEADER -->
+  <header class="border-b border-white/10 sticky top-0 bg-black-soft/95 backdrop-blur z-50">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
+      <a href="#" class="font-display text-xl md:text-2xl font-black tracking-widest">MECHA <span class="text-gold">COLLECTIONS</span></a>
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+        <a href="#" class="hover:text-gold">New Arrivals</a>
+        <a href="#" class="hover:text-gold">Women</a>
+        <a href="#" class="hover:text-gold">Men</a>
+        <a href="#" class="hover:text-gold">Accessories</a>
+        <a href="#" class="hover:text-gold">Sale</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <button class="hidden md:block text-sm">Search</button>
+        <button onclick="openAccount()" id="account-btn" class="text-sm text-gray-300 hover:text-white">Account</button>
+        <button onclick="openCart()" class="relative bg-gold text-black px-4 py-2 rounded-full font-bold"> Cart <span id="cart-count" class="bg-black text-white text-xs px-2 py-0.5 rounded-full">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="text-gold tracking-[0.3em] text-xs font-bold">NEW COLLECTION • 2026</p>
+      <h1 class="font-display text-5xl md:text-7xl font-black leading-[0.95] mt-4">Wear<br/>Luxury.<br/><span class="text-gold italic">Own It.</span></h1>
+      <p class="text-gray-400 mt-6 max-w-md leading-relaxed">Premium fashion curated for Nairobi. Quality you can feel, prices that make sense, delivery in 24hrs.</p>
+      <div class="flex gap-4 mt-8">
+        <a href="#shop" class="bg-gold text-black px-7 py-3.5 rounded-full font-bold">Shop New Arrivals →</a>
+        <a href="#shop" class="border border-white/20 px-7 py-3.5 rounded-full font-semibold">Explore Sale</a>
+      </div>
+      <div class="flex gap-8 mt-10 text-sm">
+        <div><p class="font-bold text-lg">500+</p><p class="text-gray-500">Happy Customers</p></div>
+        <div><p class="font-bold text-lg">24hrs</p><p class="text-gray-500">Nairobi Delivery</p></div>
+        <div><p class="font-bold text-lg">4.9★</p><p class="text-gray-500">Average Rating</p></div>
+      </div>
+    </div>
+    <img 
+      src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=80" 
+      alt="Luxury Leather Jacket"
+      class="w-full h-[520px] object-cover rounded-2xl border border-white/10"
+    />
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 md:px-8 pb-20">
+
+    <!-- SEARCH -->
+    <div class="relative mb-6">
+      <input 
+        id="search-input"
+        oninput="searchProducts(this.value)"
+        type="text" 
+        placeholder="Search for dresses, sneakers, jackets..." 
+        class="w-full bg-white/5 border border-white/10 rounded-full py-3.5 pl-12 pr-4 outline-none focus:border-gold placeholder:text-gray-500"
+      />
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg"></span>
+    </div>
+
+    <div class="flex justify-between items-end mb-6">
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Shop by Category</h2>
+      <a href="#" class="text-gold text-sm font-semibold">View All →</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <!-- WOMEN -->
+      <button onclick="filterCategory('women')" class="relative h-64 rounded-2xl overflow-hidden group text-left">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+        <div class="absolute bottom-4 left-4"><p class="font-bold">Women</p><p class="text-xs text-gray-300"><span id="cat-count-women">0</span> items →</p></div>
+      </button>
+
+      <!-- MEN -->
+      <button onclick="filterCategory('men')" class="relative h-64 rounded-2xl overflow-hidden group text-left">
+        <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=600&q=80" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+        <div class="absolute bottom-4 left-4"><p class="font-bold">Men</p><p class="text-xs text-gray-300"><span id="cat-count-men">0</span> items →</p></div>
+      </button>
+
+      <!-- SHOES -->
+      <button onclick="filterCategory('shoes')" class="relative h-64 rounded-2xl overflow-hidden group text-left">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+        <div class="absolute bottom-4 left-4"><p class="font-bold">Shoes</p><p class="text-xs text-gray-300"><span id="cat-count-shoes">0</span> items →</p></div>
+      </button>
+
+      <!-- ACCESSORIES -->
+      <button onclick="filterCategory('accessories')" class="relative h-64 rounded-2xl overflow-hidden group text-left">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+        <div class="absolute bottom-4 left-4"><p class="font-bold">Accessories</p><p class="text-xs text-gray-300"><span id="cat-count-accessories">0</span> items →</p></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+<section class="max-w-7xl mx-auto px-4 md:px-8 pb-20">
+  <div class="flex justify-between items-end mb-6">
+    <div>
+      <p class="text-gold tracking-[0.3em] text-xs font-bold">BEST SELLERS</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">New Arrivals This Week</h2>
+    </div>
+    <div class="flex gap-2">
+      <button onclick="filterProducts('all')" class="filter-btn bg-gold text-black px-4 py-2 rounded-full text-sm font-bold">All</button>
+      <button onclick="filterProducts('women')" class="filter-btn border border-white/20 px-4 py-2 rounded-full text-sm">Women</button>
+      <button onclick="filterProducts('men')" class="filter-btn border border-white/20 px-4 py-2 rounded-full text-sm">Men</button>
+    </div>
+  </div>
+  <div id="products-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+</section>
+
+<!-- WHY US -->
+<section class="max-w-7xl mx-auto px-4 md:px-8 pb-20 grid md:grid-cols-3 gap-4">
+  <div class="border border-white/10 rounded-2xl p-6"><p class="text-2xl"></p><h3 class="font-bold mt-3">Fast Delivery</h3><p class="text-gray-400 text-sm mt-1">Nairobi in 24hrs. Countrywide in 2-3 days.</p></div>
+  <div class="border border-white/10 rounded-2xl p-6"><p class="text-2xl"></p><h3 class="font-bold mt-3">Pay on Delivery</h3><p class="text-gray-400 text-sm mt-1">M-Pesa, Cash or Card.</p></div>
+  <div class="border border-white/10 rounded-2xl p-6"><p class="text-2xl"></p><h3 class="font-bold mt-3">Easy Returns</h3><p class="text-gray-400 text-sm mt-1">Wrong size? Contact us within 3 days.</p></div>
+</section>
+
+ <!-- FOOTER -->
+<footer class="border-t border-white/10 mt-10">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 py-12 grid md:grid-cols-4 gap-8">
+    <div>
+      <h3 class="font-display text-xl font-bold">MECHA <span class="text-gold">COLLECTIONS</span></h3>
+      <p class="text-gray-400 text-sm mt-3">Luxury fashion for Kenya. Quality you can feel, prices you can afford.</p>
+      <div class="flex gap-3 mt-4">
+        <a href="https://instagram.com/sage_.spectrum" target="_blank" class="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center">
+          <img src="https://cdn.simpleicons.org/instagram/white" class="w-5 h-5" />
+        </a>
+        <a href="https://tiktok.com/@dollar._.boyy" target="_blank" class="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center">
+          <img src="https://cdn.simpleicons.org/tiktok/white" class="w-5 h-5" />
+        </a>
+        <a href="https://wa.me/254782287933" target="_blank" class="bg-[#25D366] w-10 h-10 rounded-full flex items-center justify-center">
+          <img src="https://cdn.simpleicons.org/whatsapp/white" class="w-5 h-5" />
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-bold">Shop</h4>
+      <p class="text-gray-400 text-sm mt-3 leading-6">New Arrivals<br/>Women<br/>Men<br/>Accessories<br/>Sale</p>
+    </div>
+    <div>
+      <h4 class="font-bold">Help</h4>
+      <p class="text-gray-400 text-sm mt-3 leading-6">Delivery Info<br/>Returns & Swaps<br/>Size Guide<br/>Track Order</p>
+    </div>
+    <div>
+      <h4 class="font-bold">Contact</h4>
+      <p class="text-gray-400 text-sm mt-3 leading-6">Nairobi, Kenya<br/>WhatsApp: 0782 287 933<br/>Mon - Sat: 9am - 8pm</p>
+    </div>
+  </div>
+  <div class="text-center text-gray-500 text-xs pb-6">© 2026 Mecha Collections. All rights reserved.</div>
+</footer>
+
+  <!-- CART DRAWER -->
+<div id="cart-drawer" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/70" onclick="toggleCart()"></div>
+  <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#111] border-l border-white/10 p-6 flex flex-col">
+    <div class="flex justify-between items-center">
+      <h3 class="font-display text-2xl font-bold">Your Cart <span id="cart-count-text" class="text-gold text-lg">(0)</span></h3>
+      <button onclick="toggleCart()" class="text-2xl">✕</button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto mt-6 space-y-4"></div>
+    <div class="border-t border-white/10 pt-4">
+      <div class="flex justify-between font-bold text-lg"><span>Total:</span><span id="cart-total" class="text-gold">KSh 0</span></div>
+      <p class="text-gray-400 text-xs mt-1">• Rider waiting for you </p>
+      <button onclick="openCheckout()" class="w-full mt-4 bg-[#25D366] text-black py-3.5 rounded-full font-bold">Order</button>
+      <button onclick="clearCart()" class="w-full mt-2 text-gray-400 text-sm py-2">Clear Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="product-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[100] p-4" onclick="if(event.target===this) closeProduct()">
+  <div class="bg-charcoal rounded-2xl max-w-2xl w-full overflow-hidden relative">
+    <button onclick="closeProduct()" class="absolute top-3 right-3 bg-black/60 w-9 h-9 rounded-full z-10">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div id="account-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+  <div class="bg-[#1a1a1a] rounded-2xl p-8 w-full max-w-sm text-center">
+    <h2 class="text-2xl font-bold mb-2">Login</h2>
+    <p class="text-gray-400 text-sm mb-6">Welcome</p>
+    <button onclick="loginWithGoogle()" class="w-full bg-white text-black py-3 rounded-full font-bold">Continue with Google</button>
+    <p id="login-error" class="text-red-400 text-sm mt-4 hidden"></p>
+    <button onclick="closeAccount()" class="mt-4 text-gray-400 text-sm">Close</button>
+  </div>
+</div>
+
+  <!--Admin panel-->
+<!-- Admin panel -->
+<div id="admin-modal" class="hidden fixed inset-0 bg-black/80 z-[100] p-4" onclick="if(event.target===this) closeAdmin()">
+  <div class="bg-[#1a1a1a] rounded-2xl p-4 w-full h-full max-h-full text-white grid grid-cols-3 gap-4 overflow-hidden">
+
+    <!-- ===== COLUMN 1: ADD NEW PRODUCT ===== -->
+    <div class="flex flex-col bg-[#222] rounded-xl p-4 overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Admin Dashboard</h2>
+        <button onclick="closeAdmin()" class="text-gray-400">✕</button>
+      </div>
+      <h3 class="font-bold mb-2">Add New Product</h3>
+
+      <input id="new-name" type="text" placeholder="Product Name" class="w-full bg-[#222] p-3 rounded-lg mb-2 text-white border border-[#333]">
+      <textarea id="new-desc" placeholder="Description" class="w-full bg-[#222] p-3 rounded-lg mb-2 text-white border border-[#333]"></textarea>
+
+      <div class="flex gap-2">
+        <input id="new-price" type="number" placeholder="Original Price in KSh" oninput="calcFinal()" class="w-1/2 bg-[#222] p-3 rounded-lg mb-2">
+        <input id="new-discount" type="number" placeholder="Discount (optional)" oninput="calcFinal()" class="w-1/2 bg-[#222] p-3 rounded-lg mb-2">
+      </div>
+      <p id="final-price-preview" class="text-[#C9A227] text-sm mb-2">Final price: KSh 0</p>
+
+      <!-- CATEGORY DROPDOWN -->
+      <select id="new-category" class="w-full bg-[#222] p-3 rounded-lg mb-2 text-white">
+        <option value="women">Women</option>
+        <option value="men">Men</option>
+        <option value="shoes">Shoes</option>
+        <option value="unisex">Men or Women (Unisex)</option>
+        <option value="accessories">Accessories</option>
+      </select>
+
+      <!-- IMAGE UPLOAD - MULTIPLE -->
+      <label class="text-sm text-gray-400">Product Images (multiple colors)</label>
+      <input id="new-images-urls" type="text" placeholder="Paste image URLs separated by comma" class="w-full bg-[#222] p-3 rounded-lg mb-2 text-white">
+      <label class="text-sm text-gray-400">Sizes (comma separated)</label>
+      <input id="new-sizes" placeholder="e.g. 38, 39, 40, 41, 42" class="w-full bg-[#222] p-3 rounded-lg mb-2 text-white">
+      <label class="text-sm text-gray-400">Colors / Variants (comma separated, same order as images)</label>
+      <input id="new-colors" placeholder="e.g. Black, White, Red" class="w-full bg-[#222] p-3 rounded-lg mb-2 text-white">
+      <label class="block bg-[#222] p-3 rounded-lg mb-2 cursor-pointer text-center text-sm text-gray-300">
+        Click to Upload Images from Device
+        <input id="new-images-files" type="file" accept="image/*" multiple class="hidden">
+      </label>
+      <div id="new-images-preview" class="flex gap-2 flex-wrap mb-2"></div>
+      <button onclick="addProduct()" class="w-full bg-[#C9A227] text-black py-3 rounded-full font-bold mb-6">Add Product</button>
+
+      <!-- Logout bottom-left -->
+      <button onclick="logoutAdmin()" class="mt-auto self-start bg-red-500/20 text-red-400 px-4 py-2 rounded-full text-sm">Logout</button>
+    </div>
+
+    <!-- ===== COLUMN 2: ALL PRODUCTS ===== -->
+    <div class="bg-[#222] rounded-xl p-4 overflow-y-auto">
+      <h3 class="font-bold mb-2">All Products</h3>
+      <div id="admin-product-list"></div>
+    </div>
+
+    <!-- ===== COLUMN 3: ORDERS ===== -->
+    <div class="bg-[#222] rounded-xl p-4 overflow-y-auto">
+      <h3 class="font-bold mb-2 mt-0">Orders</h3>
+
+      <input id="order-search" oninput="loadOrders()" placeholder="Search receipt - e.g. 7824" class="w-full bg-[#111] text-white text-sm p-2.5 rounded-lg mb-2 border border-white/10 placeholder-gray-500" />
+
+      <div class="flex gap-2 mb-3">
+        <button onclick="loadOrders()" class="bg-[#C9A227] text-black px-4 py-1.5 rounded-full text-sm font-bold">Refresh Orders</button>
+        <button onclick="document.getElementById('order-search').value=''; loadOrders()" class="bg-white/10 text-white px-3 py-1.5 rounded-full text-sm">Clear</button>
+      </div>
+
+      <div id="orders-list" class="space-y-3"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:999; align-items:center; justify-content:center; padding:16px;">
+  <div class="bg-white w-full max-w-md rounded-2xl p-5" style="color:#111 !important; background:#fff !important;">
+    <h3 class="font-black text-lg" style="color:#111;">Complete Payment</h3>
+    <p class="text-sm" style="color:#444;">Order: <b id="pay-orderNo" style="color:#111;"></b></p>
+
+    <div class="p-4 rounded-xl mt-3 text-center" style="background:#dcfce7; border:2px solid #22c55e; color:#111;">
+      <p style="color:#444; font-size:12px;">Send Money via M-Pesa to:</p>
+      <p style="color:#111; font-size:28px; font-weight:900; letter-spacing:1px;">0117395929</p>
+      <p style="color:#444; font-size:12px;">Name: Nyabira Elijah Mecha</p>
+      <p style="margin-top:8px; color:#111;">Amount: <b id="pay-total" style="color:#15803d; font-size:20px;"></b></p>
+      <p style="color:#555; font-size:11px; margin-top:4px;">M-Pesa > Send Money > 0117395929 > Enter Amount Above > PIN</p>
+    </div>
+
+    <p style="color:#555; font-size:13px; text-align:center; margin-top:12px;">After paying, click below.<br>Your order will be confirmed shortly.</p>
+
+    <button onclick="completeOrder()" style="width:100%; background:#000; color:#fff; padding:12px; border-radius:12px; font-weight:bold; margin-top:12px;">Complete Order</button>
+    <button onclick="closePayment()" style="width:100%; padding:8px; font-size:14px; color:#666;">Cancel</button>
+  </div>
+</div>
+
+<div id="product-modal" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
+  <div class="bg-[#1a1a1a] rounded-2xl max-w-lg w-full p-4 relative">
+    <button onclick="closeProductModal()" class="absolute top-2 right-3 text-white text-2xl z-10">×</button>
+    <div class="relative">
+      <img id="modal-img" class="w-full h-80 object-cover rounded-xl">
+      <button onclick="modalPrev(event)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white w-10 h-10 rounded-full text-xl">‹</button>
+      <button onclick="modalNext(event)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white w-10 h-10 rounded-full text-xl">›</button>
+      <div id="modal-dots" class="flex justify-center gap-1 mt-2"></div>
+    </div>
+    <h2 id="modal-name" class="text-white text-xl font-bold mt-3"></h2>
+    <p id="modal-price" class="text-green-400 font-bold"></p>
+    <button id="modal-add-btn" class="w-full bg-green-600 text-white py-3 rounded-lg mt-3 font-bold">Add to Cart</button>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
